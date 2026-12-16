@@ -160,7 +160,7 @@ boxes[0].addEventListener('change', () => { if (boxes[0].checked) [1,2,4].forEac
 [1,2,4].forEach(i => boxes[i].addEventListener('change', () => { if (boxes[i].checked) boxes[0].checked = false; }));
 
 // Absenden -> Google Formular (Antworten landen in Manus Google-Konto)
-const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScUG3PBpm8sB4oh_ZYZVzi-T7uSHnrA-gQDm9Qn4wx9K_6ZXg/formResponse';
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScJggIm7n3mjCQAxj8sz8yGDaqejzRneKBBKOD9llwGERr31g/formResponse';
 const TEXTE = { 'Ganzer Tag':'Ich bin den ganzen Tag dabei', 'Ab Mittag':'Ich stosse gegen Mittag dazu', 'Erst am Nachmittag':'Ich komme erst am Nachmittag', 'Nachmittagsprogramm':'Ich nehme am Nachmittagsprogramm teil', 'Erst zum Abendessen':'Ich komme erst zum Abendessen' };
 document.getElementById('form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -171,9 +171,9 @@ document.getElementById('form').addEventListener('submit', async (e) => {
   if (!gew.length) { msg.className = 'msg err'; msg.textContent = 'Bitte mindestens ein Kästchen ankreuzen.'; return; }
   btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Wird gesendet …';
   const fd = new URLSearchParams();
-  fd.append('entry.1586900303', name);
-  gew.forEach(g => fd.append('entry.1577170907', TEXTE[g]));
-  fd.append('entry.508922141', document.getElementById('bem').value.trim());
+  fd.append('entry.355133351', name);
+  gew.forEach(g => fd.append('entry.1831224777', TEXTE[g]));
+  fd.append('entry.86119137', document.getElementById('bem').value.trim());
   try {
     await fetch(FORM, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'application/x-www-form-urlencoded' }, body: fd.toString() });
     localStorage.setItem('neujahr27_angemeldet', name);
