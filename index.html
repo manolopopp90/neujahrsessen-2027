@@ -5,63 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neujahrsessen 2027 – Schreinerei Huser</title>
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root { --holz:#8a5a2b; --dunkel:#3b2412; --gold:#e8b64a; --creme:#fff8ec; }
+  :root { --blau:#005ca3; --blau2:#085b9e; --hell:#408bd1; --text:#212529; --grau:#f3f6f9; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family: "Trebuchet MS", system-ui, sans-serif; color:var(--dunkel);
-    background: radial-gradient(circle at 50% 0%, #2b1a3d 0%, #120a1c 70%); min-height:100vh; }
-  .sterne { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
-  .sterne span { position:absolute; width:3px; height:3px; background:#fff; border-radius:50%; opacity:.7; animation: blink 3s infinite; }
-  @keyframes blink { 50% { opacity:.15; } }
-  .wrap { position:relative; max-width:640px; margin:0 auto; padding:28px 16px 60px; }
+  body { margin:0; font-family: Heebo, "Segoe UI", system-ui, sans-serif; color:var(--text); background:var(--grau); min-height:100vh; }
+  .sterne { display:none; }
+  .topbar { background:#fff; box-shadow:0 2px 12px #0000001a; padding:14px 16px; text-align:center; position:sticky; top:0; z-index:5; }
+  .topbar img { height:52px; }
+  .hero { background: linear-gradient(rgba(0,92,163,.82), rgba(0,92,163,.88)), url('https://schreinerei-huser.ch/wp-content/uploads/2018/10/WIA_6509-700x400.jpg') center/cover; color:#fff; padding:34px 16px 40px; text-align:center; }
+  .wrap { position:relative; max-width:640px; margin:0 auto; padding:0 16px 50px; }
   header { text-align:center; color:#fff; }
-  .badge { display:inline-block; background:var(--gold); color:var(--dunkel); font-weight:800; padding:6px 14px; border-radius:20px; font-size:14px; letter-spacing:.5px; }
-  h1 { font-size: clamp(32px, 8vw, 52px); margin:14px 0 6px; line-height:1.05; text-shadow:0 3px 0 #00000055; }
-  h1 .g { color:var(--gold); }
-  .sub { font-size:18px; opacity:.9; margin:0 0 18px; }
-  .count { display:flex; justify-content:center; gap:10px; margin:18px 0 26px; }
-  .count div { background:#ffffff14; border:1px solid #ffffff30; border-radius:14px; padding:10px 12px; min-width:70px; }
-  .count b { display:block; font-size:30px; color:var(--gold); }
-  .count small { font-size:12px; opacity:.85; text-transform:uppercase; }
-  .card { background:var(--creme); border-radius:22px; padding:22px 20px; box-shadow:0 12px 40px #0008; margin-bottom:18px; }
-  .card h2 { margin:0 0 10px; font-size:22px; }
-  .teaser p { margin:8px 0; line-height:1.45; }
-  .geruecht { background:#fff; border-left:5px solid var(--gold); padding:10px 12px; border-radius:8px; font-style:italic; min-height:48px; transition:opacity .4s; }
-  label.feld { display:block; font-weight:700; margin:10px 0 6px; }
-  input[type=text], textarea { width:100%; font-size:17px; padding:12px; border:2px solid #d9c3a2; border-radius:12px; background:#fff; font-family:inherit; }
+  .badge { display:inline-block; border:2px solid #fff; color:#fff; font-weight:700; padding:6px 14px; font-size:13px; letter-spacing:1px; text-transform:uppercase; }
+  h1 { font-size: clamp(34px, 9vw, 54px); font-weight:800; margin:16px 0 6px; line-height:1.05; }
+  h1 .g { color:#fff; background:#ffffff26; padding:0 10px; }
+  .sub { font-size:19px; margin:0 0 10px; font-weight:500; }
+  .count { display:flex; justify-content:center; gap:10px; margin:20px 0 0; }
+  .count div { background:#fff; color:var(--blau); padding:10px 12px; min-width:72px; box-shadow:0 4px 14px #00000026; }
+  .count b { display:block; font-size:30px; font-weight:800; }
+  .count small { font-size:12px; color:#555; text-transform:uppercase; letter-spacing:.5px; }
+  .card { background:#fff; padding:22px 20px; box-shadow:0 6px 24px #0000001a; margin:18px 0; border-top:5px solid var(--blau); position:relative; }
+  .card h2 { margin:0 0 10px; font-size:22px; font-weight:800; color:var(--blau); text-transform:uppercase; letter-spacing:.3px; }
+  .teaser p { margin:8px 0; line-height:1.5; }
+  .geruecht { background:var(--grau); border-left:5px solid var(--blau); padding:10px 12px; font-style:italic; min-height:48px; transition:opacity .4s; }
+  label.feld { display:block; font-weight:700; margin:12px 0 6px; }
+  input[type=text], textarea { width:100%; font-size:17px; padding:12px; border:2px solid #cfd9e3; background:#fff; font-family:inherit; }
+  input[type=text]:focus, textarea:focus { outline:none; border-color:var(--blau); }
   textarea { min-height:70px; resize:vertical; }
-  .opt { display:flex; align-items:center; gap:12px; background:#fff; border:2px solid #e3d2b8; border-radius:14px; padding:12px 14px; margin:8px 0; cursor:pointer; font-size:17px; transition: all .15s; user-select:none; }
-  .opt input { width:24px; height:24px; accent-color: var(--holz); flex:none; }
+  .opt { display:flex; align-items:center; gap:12px; background:#fff; border:2px solid #dbe4ec; padding:12px 14px; margin:8px 0; cursor:pointer; font-size:17px; transition: all .15s; user-select:none; }
+  .opt input { width:24px; height:24px; accent-color: var(--blau); flex:none; }
   .opt .ico { font-size:24px; }
-  .opt:has(input:checked) { border-color:var(--holz); background:#fbecd3; transform:scale(1.01); }
-  button { width:100%; margin-top:16px; font-size:20px; font-weight:800; padding:16px; border:0; border-radius:16px; cursor:pointer;
-    background: linear-gradient(180deg, #f0c45c, #d99a2b); color:var(--dunkel); box-shadow:0 5px 0 #9c6a16; }
-  button:active { transform:translateY(3px); box-shadow:0 2px 0 #9c6a16; }
+  .opt:has(input:checked) { border-color:var(--blau); background:#e8f1f9; }
+  button { width:100%; margin-top:16px; font-size:20px; font-weight:800; padding:16px; border:0; cursor:pointer; text-transform:uppercase; letter-spacing:.5px;
+    background: var(--blau); color:#fff; transition: background .15s; }
+  button:hover { background: var(--blau2); }
+  button:active { transform:translateY(2px); }
   button:disabled { opacity:.6; }
   .msg { margin-top:12px; font-weight:700; text-align:center; }
   .ok { color:#2c7a2c; } .err { color:#b3261e; }
-  footer { text-align:center; color:#ffffffaa; font-size:13px; margin-top:20px; }
+  footer { text-align:center; color:#555; font-size:13px; margin-top:20px; }
+  footer img { height:38px; opacity:.85; margin-bottom:6px; }
   .danke { text-align:center; display:none; }
   .danke .big { font-size:64px; }
   canvas#konfetti { position:fixed; inset:0; pointer-events:none; z-index:10; }
-  .fahrplan .zeit { display:flex; gap:14px; align-items:center; background:#fff; border-radius:14px; padding:10px 14px; margin:8px 0; border:2px dashed #d9c3a2; }
-  .fahrplan .zeit b { font-size:22px; color:var(--holz); min-width:68px; }
-  .klein { font-size:14px; opacity:.8; }
-  .card { position:relative; overflow:hidden; }
-  .card::after { content:''; position:absolute; right:-30px; top:-30px; width:110px; height:110px; border-radius:50%;
-    background: repeating-radial-gradient(circle, #e9d3ae 0 4px, #f6e7cc 4px 9px); opacity:.55; pointer-events:none; }
+  .fahrplan .zeit { display:flex; gap:14px; align-items:center; background:var(--grau); padding:10px 14px; margin:8px 0; border-left:5px solid var(--hell); }
+  .fahrplan .zeit b { font-size:22px; color:var(--blau); min-width:68px; font-weight:800; }
+  .klein { font-size:14px; color:#555; }
   .saege { display:inline-block; animation: wackel 2.4s ease-in-out infinite; }
   @keyframes wackel { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
-  .funken { position:fixed; bottom:0; left:0; right:0; height:0; pointer-events:none; }
-  footer .holz { font-size:22px; letter-spacing:6px; }
 </style>
 </head>
 <body>
 <div class="sterne" id="sterne"></div>
 <canvas id="konfetti"></canvas>
-<div class="wrap">
+<div class="topbar"><img src="logo.svg" alt="Schreinerei Huser"></div>
+<div class="hero">
   <header>
-    <span class="badge">🪵 SCHREINEREI HUSER AG · TOP SECRET</span>
+    <span class="badge">Top Secret · Nur für das Huser-Team</span>
     <h1><span class="saege">🪚</span> Neujahrs&shy;essen <span class="g">2027</span> 🥂</h1>
     <p class="sub">Freitag, 8. Januar 2027 – reserviert euch den Tag!</p>
     <div class="count" id="count">
@@ -71,6 +72,8 @@
       <div><b id="s">–</b><small>Sekunden</small></div>
     </div>
   </header>
+</div>
+<div class="wrap">
 
   <div class="card teaser">
     <h2>Was erwartet euch? 🤫</h2>
@@ -117,7 +120,7 @@
     <p>Wir freuen uns auf dich am 8. Januar. Mehr Infos folgen … vielleicht. 😉</p>
   </div>
 
-  <footer><div class="holz">🪵🔨🪚🪵</div>Schreinerei Huser AG · Steinach<br><small>Diese Seite zerstört sich nach dem Fest selbst. 💥</small></footer>
+  <footer><img src="logo.svg" alt=""><br>Schreinerei Huser AG · Steinach<br><small>Diese Seite zerstört sich nach dem Fest selbst. 💥</small></footer>
 </div>
 
 <script>
@@ -187,7 +190,7 @@ document.getElementById('form').addEventListener('submit', async (e) => {
 function konfetti() {
   const c = document.getElementById('konfetti'), x = c.getContext('2d');
   c.width = innerWidth; c.height = innerHeight;
-  const cols = ['#e8b64a','#ff6b6b','#4ecdc4','#ffffff','#8a5a2b','#a78bfa'];
+  const cols = ['#005ca3','#408bd1','#ffffff','#085b9e','#9cc6ec','#212529'];
   const p = Array.from({length:160}, () => ({ x:Math.random()*c.width, y:-20-Math.random()*c.height*0.5, vx:(Math.random()-.5)*3, vy:2+Math.random()*4, r:Math.random()*6, c:cols[Math.floor(Math.random()*cols.length)], a:Math.random()*6 }));
   let f = 0; (function loop(){ x.clearRect(0,0,c.width,c.height);
     p.forEach(q => { q.x+=q.vx; q.y+=q.vy; q.a+=.1; x.save(); x.translate(q.x,q.y); x.rotate(q.a); x.fillStyle=q.c; x.fillRect(-4,-2,8+q.r,4); x.restore(); });
