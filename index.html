@@ -44,6 +44,16 @@
   .danke { text-align:center; display:none; }
   .danke .big { font-size:64px; }
   canvas#konfetti { position:fixed; inset:0; pointer-events:none; z-index:10; }
+  .fahrplan .zeit { display:flex; gap:14px; align-items:center; background:#fff; border-radius:14px; padding:10px 14px; margin:8px 0; border:2px dashed #d9c3a2; }
+  .fahrplan .zeit b { font-size:22px; color:var(--holz); min-width:68px; }
+  .klein { font-size:14px; opacity:.8; }
+  .card { position:relative; overflow:hidden; }
+  .card::after { content:''; position:absolute; right:-30px; top:-30px; width:110px; height:110px; border-radius:50%;
+    background: repeating-radial-gradient(circle, #e9d3ae 0 4px, #f6e7cc 4px 9px); opacity:.55; pointer-events:none; }
+  .saege { display:inline-block; animation: wackel 2.4s ease-in-out infinite; }
+  @keyframes wackel { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+  .funken { position:fixed; bottom:0; left:0; right:0; height:0; pointer-events:none; }
+  footer .holz { font-size:22px; letter-spacing:6px; }
 </style>
 </head>
 <body>
@@ -52,7 +62,7 @@
 <div class="wrap">
   <header>
     <span class="badge">🪵 SCHREINEREI HUSER AG · TOP SECRET</span>
-    <h1>Neujahrs&shy;essen <span class="g">2027</span> 🥂</h1>
+    <h1><span class="saege">🪚</span> Neujahrs&shy;essen <span class="g">2027</span> 🥂</h1>
     <p class="sub">Freitag, 8. Januar 2027 – reserviert euch den Tag!</p>
     <div class="count" id="count">
       <div><b id="d">–</b><small>Tage</small></div>
@@ -69,6 +79,17 @@
     <div class="geruecht" id="geruecht">…</div>
   </div>
 
+
+  <div class="card fahrplan">
+    <h2>🕵️ Der geheime Fahrplan</h2>
+    <p class="klein">Wohin es geht? Streng geheim! Nur so viel verraten wir:</p>
+    <div class="zeit"><b>07:45</b><span>🪚 Start in der Schreinerei – <i>ohne</i> Arbeitshose!</span></div>
+    <div class="zeit"><b>12:15</b><span>🍽️ Wer gegen Mittag dazustösst</span></div>
+    <div class="zeit"><b>14:00</b><span>🏁 Das Nachmittagsprogramm startet – Adrenalin inklusive</span></div>
+    <div class="zeit"><b>18:00</b><span>🥂 Apéro &amp; Abendessen</span></div>
+    <p class="klein">Wo genau ihr dazustossen könnt, erfahrt ihr rechtzeitig vom Chef. 😉</p>
+  </div>
+
   <div class="card" id="formcard">
     <h2>Wann bist du dabei? ✍️</h2>
     <form id="form">
@@ -83,7 +104,7 @@
       <label class="opt"><input type="checkbox" name="p" value="Erst zum Abendessen"><span class="ico">🌙</span>Ich komme erst zum Abendessen</label>
 
       <label class="feld" for="bem">Bemerkung (z. B. Allergien, vegetarisch, Begleitung)</label>
-      <textarea id="bem" name="Bemerkung" placeholder="optional"></textarea>
+      <textarea id="bem" name="Bemerkung" placeholder="optional – z. B. «mit Begleitung: Anna», vegetarisch, Allergien"></textarea>
 
       <button type="submit" id="btn">Ich bin dabei! 🎉</button>
       <div class="msg" id="msg"></div>
@@ -96,7 +117,7 @@
     <p>Wir freuen uns auf dich am 8. Januar. Mehr Infos folgen … vielleicht. 😉</p>
   </div>
 
-  <footer>Schreinerei Huser AG · Steinach</footer>
+  <footer><div class="holz">🪵🔨🪚🪵</div>Schreinerei Huser AG · Steinach<br><small>Diese Seite zerstört sich nach dem Fest selbst. 💥</small></footer>
 </div>
 
 <script>
@@ -121,7 +142,10 @@ const g = [
   'Gerücht: Die Hobelmaschine hat an diesem Tag frei. Endlich. 😴',
   'Jemand behauptet, es gäbe einen Preis für den schlechtesten Holzwitz. 🏆',
   'Insider sagen: Bequeme Schuhe könnten nicht schaden. 👟',
-  'Die Kreissäge schweigt. Sie weiss mehr, als sie zugibt. 🤐'
+  'Die Kreissäge schweigt. Sie weiss mehr, als sie zugibt. 🤐',
+  'Gerücht: Wer am Nachmittag gewinnt, darf ein Jahr lang den Radio-Sender bestimmen. 📻',
+  'Man munkelt, es gebe Schokolade zum Dessert. Viel Schokolade. 🍫',
+  'Tipp vom Lehrling: Kalorien zählen erst ab dem 9. Januar. 😏'
 ];
 let gi = 0; const ge = document.getElementById('geruecht');
 function rumor() { ge.style.opacity = 0; setTimeout(() => { ge.textContent = g[gi++ % g.length]; ge.style.opacity = 1; }, 400); }
@@ -132,8 +156,9 @@ const boxes = [...document.querySelectorAll('input[name=p]')];
 boxes[0].addEventListener('change', () => { if (boxes[0].checked) [1,2,4].forEach(i => boxes[i].checked = false); });
 [1,2,4].forEach(i => boxes[i].addEventListener('change', () => { if (boxes[i].checked) boxes[0].checked = false; }));
 
-// Absenden
-const ZIEL = 'https://formsubmit.co/ajax/manolo.popp90@gmail.com';
+// Absenden -> Google Formular (Antworten landen in Manus Google-Konto)
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScUG3PBpm8sB4oh_ZYZVzi-T7uSHnrA-gQDm9Qn4wx9K_6ZXg/formResponse';
+const TEXTE = { 'Ganzer Tag':'Ich bin den ganzen Tag dabei', 'Ab Mittag':'Ich stosse gegen Mittag dazu', 'Erst am Nachmittag':'Ich komme erst am Nachmittag', 'Nachmittagsprogramm':'Ich nehme am Nachmittagsprogramm teil', 'Erst zum Abendessen':'Ich komme erst zum Abendessen' };
 document.getElementById('form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const msg = document.getElementById('msg'), btn = document.getElementById('btn');
@@ -142,17 +167,19 @@ document.getElementById('form').addEventListener('submit', async (e) => {
   if (!name) { msg.className = 'msg err'; msg.textContent = 'Bitte deinen Namen eintragen.'; return; }
   if (!gew.length) { msg.className = 'msg err'; msg.textContent = 'Bitte mindestens ein Kästchen ankreuzen.'; return; }
   btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Wird gesendet …';
+  const fd = new URLSearchParams();
+  fd.append('entry.1586900303', name);
+  gew.forEach(g => fd.append('entry.1577170907', TEXTE[g]));
+  fd.append('entry.508922141', document.getElementById('bem').value.trim());
   try {
-    const r = await fetch(ZIEL, { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
-      body: JSON.stringify({ _subject:'Neujahrsessen 2027 – Anmeldung ' + name, _template:'table', _captcha:'false',
-        Name:name, Teilnahme:gew.join(', '), Bemerkung:document.getElementById('bem').value.trim() || '-' }) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+    await fetch(FORM, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'application/x-www-form-urlencoded' }, body: fd.toString() });
+    localStorage.setItem('neujahr27_angemeldet', name);
     document.getElementById('formcard').style.display = 'none';
     document.getElementById('danke').style.display = 'block';
+    document.getElementById('danke').scrollIntoView({ behavior:'smooth' });
     konfetti();
   } catch (err) {
-    btn.disabled = false; msg.className = 'msg err'; msg.textContent = 'Hoppla, das ging nicht. Bitte nochmals versuchen.';
+    btn.disabled = false; msg.className = 'msg err'; msg.textContent = 'Hoppla, keine Verbindung. Bitte nochmals versuchen.';
   }
 });
 
