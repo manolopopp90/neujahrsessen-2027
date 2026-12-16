@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neujahrsessen 2027 – Schreinerei Huser</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --holz:#8a5a2b; --dunkel:#3b2412; --gold:#e8b64a; --creme:#fff8ec; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: "Trebuchet MS", system-ui, sans-serif; color:var(--dunkel);
+    background: radial-gradient(circle at 50% 0%, #2b1a3d 0%, #120a1c 70%); min-height:100vh; }
+  .sterne { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+  .sterne span { position:absolute; width:3px; height:3px; background:#fff; border-radius:50%; opacity:.7; animation: blink 3s infinite; }
+  @keyframes blink { 50% { opacity:.15; } }
+  .wrap { position:relative; max-width:640px; margin:0 auto; padding:28px 16px 60px; }
+  header { text-align:center; color:#fff; }
+  .badge { display:inline-block; background:var(--gold); color:var(--dunkel); font-weight:800; padding:6px 14px; border-radius:20px; font-size:14px; letter-spacing:.5px; }
+  h1 { font-size: clamp(32px, 8vw, 52px); margin:14px 0 6px; line-height:1.05; text-shadow:0 3px 0 #00000055; }
+  h1 .g { color:var(--gold); }
+  .sub { font-size:18px; opacity:.9; margin:0 0 18px; }
+  .count { display:flex; justify-content:center; gap:10px; margin:18px 0 26px; }
+  .count div { background:#ffffff14; border:1px solid #ffffff30; border-radius:14px; padding:10px 12px; min-width:70px; }
+  .count b { display:block; font-size:30px; color:var(--gold); }
+  .count small { font-size:12px; opacity:.85; text-transform:uppercase; }
+  .card { background:var(--creme); border-radius:22px; padding:22px 20px; box-shadow:0 12px 40px #0008; margin-bottom:18px; }
+  .card h2 { margin:0 0 10px; font-size:22px; }
+  .teaser p { margin:8px 0; line-height:1.45; }
+  .geruecht { background:#fff; border-left:5px solid var(--gold); padding:10px 12px; border-radius:8px; font-style:italic; min-height:48px; transition:opacity .4s; }
+  label.feld { display:block; font-weight:700; margin:10px 0 6px; }
+  input[type=text], textarea { width:100%; font-size:17px; padding:12px; border:2px solid #d9c3a2; border-radius:12px; background:#fff; font-family:inherit; }
+  textarea { min-height:70px; resize:vertical; }
+  .opt { display:flex; align-items:center; gap:12px; background:#fff; border:2px solid #e3d2b8; border-radius:14px; padding:12px 14px; margin:8px 0; cursor:pointer; font-size:17px; transition: all .15s; user-select:none; }
+  .opt input { width:24px; height:24px; accent-color: var(--holz); flex:none; }
+  .opt .ico { font-size:24px; }
+  .opt:has(input:checked) { border-color:var(--holz); background:#fbecd3; transform:scale(1.01); }
+  button { width:100%; margin-top:16px; font-size:20px; font-weight:800; padding:16px; border:0; border-radius:16px; cursor:pointer;
+    background: linear-gradient(180deg, #f0c45c, #d99a2b); color:var(--dunkel); box-shadow:0 5px 0 #9c6a16; }
+  button:active { transform:translateY(3px); box-shadow:0 2px 0 #9c6a16; }
+  button:disabled { opacity:.6; }
+  .msg { margin-top:12px; font-weight:700; text-align:center; }
+  .ok { color:#2c7a2c; } .err { color:#b3261e; }
+  footer { text-align:center; color:#ffffffaa; font-size:13px; margin-top:20px; }
+  .danke { text-align:center; display:none; }
+  .danke .big { font-size:64px; }
+  canvas#konfetti { position:fixed; inset:0; pointer-events:none; z-index:10; }
+</style>
+</head>
+<body>
+<div class="sterne" id="sterne"></div>
+<canvas id="konfetti"></canvas>
+<div class="wrap">
+  <header>
+    <span class="badge">🪵 SCHREINEREI HUSER AG · TOP SECRET</span>
+    <h1>Neujahrs&shy;essen <span class="g">2027</span> 🥂</h1>
+    <p class="sub">Freitag, 8. Januar 2027 – reserviert euch den Tag!</p>
+    <div class="count" id="count">
+      <div><b id="d">–</b><small>Tage</small></div>
+      <div><b id="h">–</b><small>Stunden</small></div>
+      <div><b id="m">–</b><small>Minuten</small></div>
+      <div><b id="s">–</b><small>Sekunden</small></div>
+    </div>
+  </header>
+
+  <div class="card teaser">
+    <h2>Was erwartet euch? 🤫</h2>
+    <p>Das Jahr ist abgeschliffen, geölt und poliert – jetzt wird gefeiert! Was genau passiert, bleibt noch unter der Hobelbank. Nur so viel: Es gibt gutes Essen, ein Nachmittagsprogramm mit Überraschungsfaktor und ganz sicher keinen Leim an den Fingern.</p>
+    <p><b>Gerüchteküche aus der Werkstatt:</b></p>
+    <div class="geruecht" id="geruecht">…</div>
+  </div>
+
+  <div class="card" id="formcard">
+    <h2>Wann bist du dabei? ✍️</h2>
+    <form id="form">
+      <label class="feld" for="name">Dein Name</label>
+      <input type="text" id="name" name="Name" required placeholder="Vorname Nachname" autocomplete="name">
+
+      <label class="feld">Kreuz an, bei welchen Programmpunkten du dabei bist:</label>
+      <label class="opt"><input type="checkbox" name="p" value="Ganzer Tag"><span class="ico">🌅</span>Ich bin den ganzen Tag dabei</label>
+      <label class="opt"><input type="checkbox" name="p" value="Ab Mittag"><span class="ico">🍽️</span>Ich stosse gegen Mittag dazu</label>
+      <label class="opt"><input type="checkbox" name="p" value="Erst am Nachmittag"><span class="ico">☕</span>Ich komme erst am Nachmittag</label>
+      <label class="opt"><input type="checkbox" name="p" value="Nachmittagsprogramm"><span class="ico">🎯</span>Ich nehme am Nachmittagsprogramm teil</label>
+      <label class="opt"><input type="checkbox" name="p" value="Erst zum Abendessen"><span class="ico">🌙</span>Ich komme erst zum Abendessen</label>
+
+      <label class="feld" for="bem">Bemerkung (z. B. Allergien, vegetarisch, Begleitung)</label>
+      <textarea id="bem" name="Bemerkung" placeholder="optional"></textarea>
+
+      <button type="submit" id="btn">Ich bin dabei! 🎉</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </div>
+
+  <div class="card danke" id="danke">
+    <div class="big">🥳</div>
+    <h2>Merci, du bist eingetragen!</h2>
+    <p>Wir freuen uns auf dich am 8. Januar. Mehr Infos folgen … vielleicht. 😉</p>
+  </div>
+
+  <footer>Schreinerei Huser AG · Steinach</footer>
+</div>
+
+<script>
+// Sterne
+const st = document.getElementById('sterne');
+for (let i = 0; i < 70; i++) { const s = document.createElement('span'); s.style.left = Math.random()*100+'%'; s.style.top = Math.random()*100+'%'; s.style.animationDelay = (Math.random()*3)+'s'; st.appendChild(s); }
+
+// Countdown
+const ziel = new Date('2027-01-08T08:00:00+01:00').getTime();
+function tick() {
+  let t = Math.max(0, ziel - Date.now());
+  const d = Math.floor(t/864e5); t -= d*864e5; const h = Math.floor(t/36e5); t -= h*36e5; const m = Math.floor(t/6e4); t -= m*6e4;
+  document.getElementById('d').textContent = d; document.getElementById('h').textContent = h;
+  document.getElementById('m').textContent = m; document.getElementById('s').textContent = Math.floor(t/1000);
+}
+tick(); setInterval(tick, 1000);
+
+// Gerüchte
+const g = [
+  'Angeblich wurde der Chef beim Üben von Tanzschritten in der Spritzkabine gesichtet. 🕺',
+  'Es heisst, das Dessert sei länger geplant worden als die letzte Einbauküche. 🍰',
+  'Gerücht: Die Hobelmaschine hat an diesem Tag frei. Endlich. 😴',
+  'Jemand behauptet, es gäbe einen Preis für den schlechtesten Holzwitz. 🏆',
+  'Insider sagen: Bequeme Schuhe könnten nicht schaden. 👟',
+  'Die Kreissäge schweigt. Sie weiss mehr, als sie zugibt. 🤐'
+];
+let gi = 0; const ge = document.getElementById('geruecht');
+function rumor() { ge.style.opacity = 0; setTimeout(() => { ge.textContent = g[gi++ % g.length]; ge.style.opacity = 1; }, 400); }
+rumor(); setInterval(rumor, 5000);
+
+// "Ganzer Tag" schliesst die anderen Zeitpunkte aus
+const boxes = [...document.querySelectorAll('input[name=p]')];
+boxes[0].addEventListener('change', () => { if (boxes[0].checked) [1,2,4].forEach(i => boxes[i].checked = false); });
+[1,2,4].forEach(i => boxes[i].addEventListener('change', () => { if (boxes[i].checked) boxes[0].checked = false; }));
+
+// Absenden
+const ZIEL = 'https://formsubmit.co/ajax/manolo.popp90@gmail.com';
+document.getElementById('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('msg'), btn = document.getElementById('btn');
+  const name = document.getElementById('name').value.trim();
+  const gew = boxes.filter(b => b.checked).map(b => b.value);
+  if (!name) { msg.className = 'msg err'; msg.textContent = 'Bitte deinen Namen eintragen.'; return; }
+  if (!gew.length) { msg.className = 'msg err'; msg.textContent = 'Bitte mindestens ein Kästchen ankreuzen.'; return; }
+  btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Wird gesendet …';
+  try {
+    const r = await fetch(ZIEL, { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
+      body: JSON.stringify({ _subject:'Neujahrsessen 2027 – Anmeldung ' + name, _template:'table', _captcha:'false',
+        Name:name, Teilnahme:gew.join(', '), Bemerkung:document.getElementById('bem').value.trim() || '-' }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+    document.getElementById('formcard').style.display = 'none';
+    document.getElementById('danke').style.display = 'block';
+    konfetti();
+  } catch (err) {
+    btn.disabled = false; msg.className = 'msg err'; msg.textContent = 'Hoppla, das ging nicht. Bitte nochmals versuchen.';
+  }
+});
+
+// Konfetti
+function konfetti() {
+  const c = document.getElementById('konfetti'), x = c.getContext('2d');
+  c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#e8b64a','#ff6b6b','#4ecdc4','#ffffff','#8a5a2b','#a78bfa'];
+  const p = Array.from({length:160}, () => ({ x:Math.random()*c.width, y:-20-Math.random()*c.height*0.5, vx:(Math.random()-.5)*3, vy:2+Math.random()*4, r:Math.random()*6, c:cols[Math.floor(Math.random()*cols.length)], a:Math.random()*6 }));
+  let f = 0; (function loop(){ x.clearRect(0,0,c.width,c.height);
+    p.forEach(q => { q.x+=q.vx; q.y+=q.vy; q.a+=.1; x.save(); x.translate(q.x,q.y); x.rotate(q.a); x.fillStyle=q.c; x.fillRect(-4,-2,8+q.r,4); x.restore(); });
+    if (++f < 260) requestAnimationFrame(loop); else x.clearRect(0,0,c.width,c.height); })();
+}
+</script>
+</body>
+</html>
